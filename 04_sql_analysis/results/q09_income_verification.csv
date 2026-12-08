@@ -1,0 +1,4 @@
+method,applications,method_mix_pct,success_pct,failed,avg_attempts
+PDF Statement Upload,11111,52.0,73.2,2981,1.14
+Net Banking Login,4304,20.2,81.4,799,1.1
+Account Aggregator,5933,27.8,92.2,462,1.04

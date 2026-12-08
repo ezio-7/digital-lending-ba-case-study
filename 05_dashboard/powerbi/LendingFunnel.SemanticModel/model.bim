@@ -1,0 +1,947 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "Placeholder",
+            "dataType": "string",
+            "sourceColumn": "Placeholder",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Placeholder = text], {})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Apps Started",
+            "expression": "COUNTROWS(applications)",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Apps Completed",
+            "expression": "CALCULATE([Apps Started], applications[last_stage_seq] >= 5)",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Apps Disbursed",
+            "expression": "CALCULATE([Apps Started], applications[final_status] = \"Disbursed\")",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Apps Abandoned",
+            "expression": "CALCULATE([Apps Started], applications[final_status] = \"Abandoned\")",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Apps Lost",
+            "expression": "CALCULATE([Apps Started], applications[final_status] <> \"Disbursed\")",
+            "displayFolder": "Volume",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Application Completion Rate",
+            "expression": "DIVIDE([Apps Completed], [Apps Started])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Abandonment Rate",
+            "expression": "DIVIDE([Apps Abandoned], [Apps Started])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Start to Disbursal Conversion",
+            "expression": "DIVIDE([Apps Disbursed], [Apps Started])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "KYC Attempted Apps",
+            "expression": "DISTINCTCOUNT(kyc_attempts[application_id])",
+            "displayFolder": "KYC",
+            "formatString": "#,0"
+          },
+          {
+            "name": "KYC Verified Apps",
+            "expression": "CALCULATE(DISTINCTCOUNT(kyc_attempts[application_id]), kyc_attempts[result] = \"Success\")",
+            "displayFolder": "KYC",
+            "formatString": "#,0"
+          },
+          {
+            "name": "KYC Success Rate",
+            "expression": "DIVIDE([KYC Verified Apps], [KYC Attempted Apps])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "KYC First Attempt Pass Rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(kyc_attempts), kyc_attempts[attempt_no] = 1, kyc_attempts[result] = \"Success\"), CALCULATE(COUNTROWS(kyc_attempts), kyc_attempts[attempt_no] = 1))",
+            "displayFolder": "KYC",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "KYC Attempt Pass Rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(kyc_attempts), kyc_attempts[result] = \"Success\"), COUNTROWS(kyc_attempts))",
+            "displayFolder": "KYC",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Video KYC Pass Rate",
+            "expression": "CALCULATE([KYC Attempt Pass Rate], kyc_attempts[kyc_method] = \"Video KYC\")",
+            "displayFolder": "KYC",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "KYC Failed Attempts",
+            "expression": "CALCULATE(COUNTROWS(kyc_attempts), kyc_attempts[result] = \"Failed\")",
+            "displayFolder": "KYC",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Income Verification Success Rate",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(income_verification), income_verification[result] = \"Success\"), COUNTROWS(income_verification))",
+            "displayFolder": "Income",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Approved",
+            "expression": "CALCULATE(COUNTROWS(credit_decisions), credit_decisions[decision] = \"Approved\")",
+            "displayFolder": "Credit",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rejected",
+            "expression": "CALCULATE(COUNTROWS(credit_decisions), credit_decisions[decision] = \"Rejected\")",
+            "displayFolder": "Credit",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Withdrawn",
+            "expression": "CALCULATE(COUNTROWS(credit_decisions), credit_decisions[decision] = \"Withdrawn\")",
+            "displayFolder": "Credit",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Loan Approval Rate",
+            "expression": "DIVIDE([Approved], [Approved] + [Rejected])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Application Rejection Rate",
+            "expression": "DIVIDE([Rejected], [Apps Completed])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Disbursal Rate of Approved",
+            "expression": "DIVIDE([Apps Disbursed], [Approved])",
+            "displayFolder": "KPIs",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Underwriting Walk-away Rate",
+            "expression": "DIVIDE([Withdrawn], COUNTROWS(credit_decisions))",
+            "displayFolder": "Credit",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Avg Underwriting TAT Hours",
+            "expression": "AVERAGE(credit_decisions[tat_hours])",
+            "displayFolder": "Credit",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Offer Acceptance Rate",
+            "expression": "DIVIDE(COUNTROWS(FILTER(credit_decisions, credit_decisions[decision] = \"Approved\" && RELATED(applications[last_stage_seq]) >= 7)), [Approved])",
+            "displayFolder": "Credit",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Avg Processing Hours",
+            "expression": "AVERAGEX(FILTER(applications, applications[final_status] = \"Disbursed\"), DATEDIFF(applications[created_ts], applications[disbursed_ts], MINUTE) / 60)",
+            "displayFolder": "KPIs",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Median Processing Hours",
+            "expression": "MEDIANX(FILTER(applications, applications[final_status] = \"Disbursed\"), DATEDIFF(applications[created_ts], applications[disbursed_ts], MINUTE) / 60)",
+            "displayFolder": "KPIs",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Disbursed Value Cr",
+            "expression": "DIVIDE(SUM(applications[disbursed_amount]), 10000000)",
+            "displayFolder": "Volume",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Apps Reached Stage",
+            "expression": "VAR s = SELECTEDVALUE(dim_stage[stage_seq])\nRETURN IF(ISBLANK(s), [Apps Started], CALCULATE([Apps Started], applications[last_stage_seq] >= s))",
+            "displayFolder": "Funnel",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Step Conversion",
+            "expression": "VAR s = SELECTEDVALUE(dim_stage[stage_seq])\nVAR prev = CALCULATE([Apps Started], applications[last_stage_seq] >= s - 1)\nRETURN IF(s <= 1, BLANK(), DIVIDE([Apps Reached Stage], prev))",
+            "displayFolder": "Funnel",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Target Completion",
+            "expression": "0.68",
+            "displayFolder": "Targets",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Target Abandonment",
+            "expression": "0.48",
+            "displayFolder": "Targets",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Target Conversion",
+            "expression": "0.31",
+            "displayFolder": "Targets",
+            "formatString": "0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "KYC Alert",
+            "expression": "IF([KYC First Attempt Pass Rate] < 0.8, \"Below threshold\", \"OK\")",
+            "displayFolder": "Targets"
+          }
+        ]
+      },
+      {
+        "name": "applications",
+        "columns": [
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "created_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "created_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "device",
+            "dataType": "string",
+            "sourceColumn": "device",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "product",
+            "dataType": "string",
+            "sourceColumn": "product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "requested_amount",
+            "dataType": "int64",
+            "sourceColumn": "requested_amount",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "final_status",
+            "dataType": "string",
+            "sourceColumn": "final_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_stage_completed",
+            "dataType": "string",
+            "sourceColumn": "last_stage_completed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "last_stage_seq",
+            "dataType": "int64",
+            "sourceColumn": "last_stage_seq",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "drop_stage",
+            "dataType": "string",
+            "sourceColumn": "drop_stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "drop_reason",
+            "dataType": "string",
+            "sourceColumn": "drop_reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "approved_amount",
+            "dataType": "double",
+            "sourceColumn": "approved_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "disbursed_amount",
+            "dataType": "double",
+            "sourceColumn": "disbursed_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "disbursed_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "disbursed_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "last_activity_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "last_activity_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "created_date",
+            "dataType": "dateTime",
+            "sourceColumn": "created_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "applications",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"applications.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"application_id\", type text}, {\"customer_id\", type text}, {\"created_ts\", type datetime}, {\"channel\", type text}, {\"device\", type text}, {\"product\", type text}, {\"requested_amount\", Int64.Type}, {\"final_status\", type text}, {\"last_stage_completed\", type text}, {\"last_stage_seq\", Int64.Type}, {\"drop_stage\", type text}, {\"drop_reason\", type text}, {\"approved_amount\", type number}, {\"disbursed_amount\", type number}, {\"disbursed_ts\", type datetime}, {\"last_activity_ts\", type datetime}}, \"en-US\"),",
+                "    Step1 = Table.AddColumn(Typed, \"created_date\", each DateTime.Date([created_ts]), type date)",
+                "in",
+                "    Step1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age",
+            "dataType": "int64",
+            "sourceColumn": "age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city_tier",
+            "dataType": "string",
+            "sourceColumn": "city_tier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "employment_type",
+            "dataType": "string",
+            "sourceColumn": "employment_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "monthly_income",
+            "dataType": "int64",
+            "sourceColumn": "monthly_income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "credit_score",
+            "dataType": "double",
+            "sourceColumn": "credit_score",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "credit_score_band",
+            "dataType": "string",
+            "sourceColumn": "credit_score_band",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "customers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"customers.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"customer_id\", type text}, {\"age\", Int64.Type}, {\"city_tier\", type text}, {\"employment_type\", type text}, {\"monthly_income\", Int64.Type}, {\"credit_score\", type number}, {\"credit_score_band\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "application_stage_events",
+        "columns": [
+          {
+            "name": "event_id",
+            "dataType": "int64",
+            "sourceColumn": "event_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_seq",
+            "dataType": "int64",
+            "sourceColumn": "stage_seq",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_name",
+            "dataType": "string",
+            "sourceColumn": "stage_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "event_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "event_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "stage_status",
+            "dataType": "string",
+            "sourceColumn": "stage_status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "application_stage_events",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"application_stage_events.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"event_id\", Int64.Type}, {\"application_id\", type text}, {\"stage_seq\", Int64.Type}, {\"stage_name\", type text}, {\"event_ts\", type datetime}, {\"stage_status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "kyc_attempts",
+        "columns": [
+          {
+            "name": "kyc_attempt_id",
+            "dataType": "int64",
+            "sourceColumn": "kyc_attempt_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "attempt_no",
+            "dataType": "int64",
+            "sourceColumn": "attempt_no",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "kyc_method",
+            "dataType": "string",
+            "sourceColumn": "kyc_method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "attempt_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "attempt_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "failure_reason",
+            "dataType": "string",
+            "sourceColumn": "failure_reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "duration_mins",
+            "dataType": "double",
+            "sourceColumn": "duration_mins",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "time_slot",
+            "dataType": "string",
+            "sourceColumn": "time_slot",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "kyc_attempts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"kyc_attempts.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"kyc_attempt_id\", Int64.Type}, {\"application_id\", type text}, {\"attempt_no\", Int64.Type}, {\"kyc_method\", type text}, {\"attempt_ts\", type datetime}, {\"result\", type text}, {\"failure_reason\", type text}, {\"duration_mins\", type number}}, \"en-US\"),",
+                "    Step1 = Table.AddColumn(Typed, \"time_slot\", each if Time.Hour([attempt_ts]) >= 9 and Time.Hour([attempt_ts]) < 19 and Date.DayOfWeek([attempt_ts], Day.Monday) < 6 then \"Business hours\" else \"Off-hours / Sunday\", type text)",
+                "in",
+                "    Step1"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "income_verification",
+        "columns": [
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "method",
+            "dataType": "string",
+            "sourceColumn": "method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "attempts",
+            "dataType": "int64",
+            "sourceColumn": "attempts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "failure_reason",
+            "dataType": "string",
+            "sourceColumn": "failure_reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "verified_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "verified_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "income_verification",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"income_verification.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"application_id\", type text}, {\"method\", type text}, {\"attempts\", Int64.Type}, {\"result\", type text}, {\"failure_reason\", type text}, {\"verified_ts\", type datetime}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "credit_decisions",
+        "columns": [
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "decision_path",
+            "dataType": "string",
+            "sourceColumn": "decision_path",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "decision",
+            "dataType": "string",
+            "sourceColumn": "decision",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rejection_reason",
+            "dataType": "string",
+            "sourceColumn": "rejection_reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "submitted_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "submitted_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "decision_ts",
+            "dataType": "dateTime",
+            "sourceColumn": "decision_ts",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn"
+          },
+          {
+            "name": "tat_hours",
+            "dataType": "double",
+            "sourceColumn": "tat_hours",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "requested_amount",
+            "dataType": "int64",
+            "sourceColumn": "requested_amount",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "offer_amount",
+            "dataType": "double",
+            "sourceColumn": "offer_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "tat_bucket",
+            "dataType": "string",
+            "sourceColumn": "tat_bucket",
+            "summarizeBy": "none",
+            "sortByColumn": "tat_bucket_sort"
+          },
+          {
+            "name": "tat_bucket_sort",
+            "dataType": "int64",
+            "sourceColumn": "tat_bucket_sort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "offer_band",
+            "dataType": "string",
+            "sourceColumn": "offer_band",
+            "summarizeBy": "none",
+            "sortByColumn": "offer_band_sort"
+          },
+          {
+            "name": "offer_band_sort",
+            "dataType": "int64",
+            "sourceColumn": "offer_band_sort",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "credit_decisions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"credit_decisions.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"application_id\", type text}, {\"decision_path\", type text}, {\"decision\", type text}, {\"rejection_reason\", type text}, {\"submitted_ts\", type datetime}, {\"decision_ts\", type datetime}, {\"tat_hours\", type number}, {\"requested_amount\", Int64.Type}, {\"offer_amount\", type number}}, \"en-US\"),",
+                "    Step1 = Table.AddColumn(Typed, \"tat_bucket\", each if [tat_hours] = null then null else if [tat_hours] < 24 then \"< 24h\" else if [tat_hours] < 48 then \"24-48h\" else if [tat_hours] < 72 then \"48-72h\" else \"72h+\", type text),",
+                "    Step2 = Table.AddColumn(Step1, \"tat_bucket_sort\", each if [tat_hours] = null then null else if [tat_hours] < 24 then 1 else if [tat_hours] < 48 then 2 else if [tat_hours] < 72 then 3 else 4, Int64.Type),",
+                "    Step3 = Table.AddColumn(Step2, \"offer_band\", each if [offer_amount] = null then null else if [offer_amount] / [requested_amount] >= 0.9 then \">= 90% of ask\" else if [offer_amount] / [requested_amount] >= 0.7 then \"70-89% of ask\" else \"< 70% of ask\", type text),",
+                "    Step4 = Table.AddColumn(Step3, \"offer_band_sort\", each if [offer_amount] = null then null else if [offer_amount] / [requested_amount] >= 0.9 then 1 else if [offer_amount] / [requested_amount] >= 0.7 then 2 else 3, Int64.Type)",
+                "in",
+                "    Step4"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "emandate_setup",
+        "columns": [
+          {
+            "name": "application_id",
+            "dataType": "string",
+            "sourceColumn": "application_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mandate_type",
+            "dataType": "string",
+            "sourceColumn": "mandate_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "attempts",
+            "dataType": "int64",
+            "sourceColumn": "attempts",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "result",
+            "dataType": "string",
+            "sourceColumn": "result",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "failure_reason",
+            "dataType": "string",
+            "sourceColumn": "failure_reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "emandate_setup",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"emandate_setup.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"application_id\", type text}, {\"mandate_type\", type text}, {\"attempts\", Int64.Type}, {\"result\", type text}, {\"failure_reason\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_stage",
+        "columns": [
+          {
+            "name": "stage_seq",
+            "dataType": "int64",
+            "sourceColumn": "stage_seq",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage_name",
+            "dataType": "string",
+            "sourceColumn": "stage_name",
+            "summarizeBy": "none",
+            "sortByColumn": "stage_seq"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_stage",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [stage_seq = Int64.Type, stage_name = text], {{1, \"Application Started\"}, {2, \"Mobile OTP Verified\"}, {3, \"Profile Completed\"}, {4, \"KYC Verified\"}, {5, \"Income Verified\"}, {6, \"Credit Approved\"}, {7, \"Offer Accepted\"}, {8, \"Agreement & e-Mandate Signed\"}, {9, \"Loan Disbursed\"}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "isKey": true,
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "sortByColumn": "MonthSort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthSort",
+            "dataType": "int64",
+            "sourceColumn": "MonthSort",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Dates = List.Dates(#date(2026, 1, 1), 212, #duration(1, 0, 0, 0)),",
+                "    AsTable = Table.FromList(Dates, Splitter.SplitByNothing(), {\"Date\"}),",
+                "    Typed = Table.TransformColumnTypes(AsTable, {{\"Date\", type date}}),",
+                "    WithMonth = Table.AddColumn(Typed, \"Month\", each Date.ToText([Date], [Format = \"MMM yyyy\", Culture = \"en-US\"]), type text),",
+                "    WithSort = Table.AddColumn(WithMonth, \"MonthSort\", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type)",
+                "in",
+                "    WithSort"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "48503eb8-1a4b-5308-89bd-8e220bfbc32a",
+        "fromTable": "applications",
+        "fromColumn": "customer_id",
+        "toTable": "customers",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "81048314-13f3-526c-a067-ec4691250bc6",
+        "fromTable": "applications",
+        "fromColumn": "created_date",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "11cac3e8-e6bb-50f9-b34f-ae5b4316823a",
+        "fromTable": "application_stage_events",
+        "fromColumn": "application_id",
+        "toTable": "applications",
+        "toColumn": "application_id"
+      },
+      {
+        "name": "8c6503de-9a34-5d01-ba24-ef7d442de04a",
+        "fromTable": "kyc_attempts",
+        "fromColumn": "application_id",
+        "toTable": "applications",
+        "toColumn": "application_id"
+      },
+      {
+        "name": "4d2be9c5-8787-51aa-b4fc-d022cb32693f",
+        "fromTable": "income_verification",
+        "fromColumn": "application_id",
+        "toTable": "applications",
+        "toColumn": "application_id"
+      },
+      {
+        "name": "a7d9d4ed-47fc-5876-8491-545c17e4ebe3",
+        "fromTable": "credit_decisions",
+        "fromColumn": "application_id",
+        "toTable": "applications",
+        "toColumn": "application_id"
+      },
+      {
+        "name": "59571c77-ad8b-579e-a009-e927d55a2122",
+        "fromTable": "emandate_setup",
+        "fromColumn": "application_id",
+        "toTable": "applications",
+        "toColumn": "application_id"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\digital-lending-ba-project\\03_data\\raw\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"_Measures\", \"applications\", \"customers\", \"application_stage_events\", \"kyc_attempts\", \"income_verification\", \"credit_decisions\", \"emandate_setup\", \"dim_stage\", \"dim_date\"]"
+      }
+    ]
+  }
+}

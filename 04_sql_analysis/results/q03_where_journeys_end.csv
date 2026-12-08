@@ -1,0 +1,11 @@
+drop_stage,final_status,applications,pct_of_lost
+Income Verified,Abandoned,4242,19.0
+Credit Approved,Rejected,4178,18.7
+KYC Verified,Abandoned,3273,14.6
+Profile Completed,Abandoned,3169,14.2
+Offer Accepted,Abandoned,2399,10.7
+Credit Approved,Abandoned,2146,9.6
+Mobile OTP Verified,Abandoned,2076,9.3
+Agreement & e-Mandate Signed,Abandoned,627,2.8
+KYC Verified,Rejected,134,0.6
+Loan Disbursed,Failed,122,0.5

@@ -1,0 +1,4 @@
+mandate_type,applications,mix_pct,success_pct,failed
+Net Banking eNACH,3907,46.6,88.9,433
+Debit Card eNACH,1663,19.8,93.6,106
+UPI Autopay,2813,33.6,96.9,88

@@ -1,0 +1,9 @@
+channel,device,started,profile_done_pct,kyc_done_pct,completion_pct,disbursed_pct
+Partner/DSA,Assisted (Agent Tablet),4472,91.4,76.7,62.3,27.7
+Referral,iOS,573,83.2,71.9,57.1,27.1
+Mobile App,Android,11520,83.8,72.9,58.4,26.2
+Mobile App,iOS,2809,83.7,72.0,57.4,26.0
+Referral,Android,1861,84.0,73.2,58.0,25.4
+Referral,Mobile Web,598,75.4,66.7,54.5,24.1
+Web,Desktop,4496,78.0,67.1,52.6,23.7
+Web,Mobile Web,3671,72.7,63.0,51.3,22.1

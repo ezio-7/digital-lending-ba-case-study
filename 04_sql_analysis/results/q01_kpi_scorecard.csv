@@ -1,0 +1,2 @@
+applications_started,application_completion_rate_pct,kyc_success_rate_pct,kyc_first_attempt_pass_pct,application_rejection_rate_pct,credit_rejection_rate_pct,abandonment_rate_pct,loan_approval_rate_pct,disbursement_rate_of_approved_pct,start_to_disbursal_conversion_pct,avg_processing_time_hours,disbursed_value_inr_crore
+30000,57.0,86.2,73.9,24.4,27.9,59.8,72.1,70.8,25.4,41.8,147.2

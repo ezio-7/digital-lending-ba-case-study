@@ -1,0 +1,13 @@
+drop_stage,drop_reason,applications,pct_of_lost
+Credit Approved,Withdrew during underwriting wait,2146,9.6
+Offer Accepted,Offer amount lower than requested,1856,8.3
+Profile Completed,Form too long / exited,1808,8.1
+Income Verified,Password-protected PDF,1301,5.8
+Mobile OTP Verified,OTP not received,1174,5.2
+Credit Approved,Low bureau score,1158,5.2
+Income Verified,Statement < 6 months,1025,4.6
+Credit Approved,High FOIR / existing obligations,1003,4.5
+Mobile OTP Verified,Exited at sign-up,902,4.0
+Credit Approved,Thin file / no history,835,3.7
+Credit Approved,Insufficient income,825,3.7
+Profile Completed,Employer not found in list,745,3.3

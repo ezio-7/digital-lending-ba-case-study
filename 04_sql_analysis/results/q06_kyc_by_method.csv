@@ -1,0 +1,5 @@
+kyc_method,applications,method_mix_pct,first_attempt_pass_pct,eventual_success_pct,avg_attempts,avg_minutes_spent
+Video KYC,2271,9.2,53.8,72.5,1.31,14.0
+Manual Document Upload,4851,19.6,55.5,75.7,1.29,11.5
+Aadhaar OTP eKYC,12842,51.9,79.5,89.7,1.13,4.5
+DigiLocker,4791,19.4,87.1,94.1,1.08,3.8

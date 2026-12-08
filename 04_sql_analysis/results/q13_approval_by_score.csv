@@ -1,0 +1,6 @@
+credit_score_band,decisioned,approval_pct,manual_review_pct
+750+,3970,92.4,28.5
+700-749,4423,83.0,28.9
+650-699,3084,62.0,81.3
+New to Credit,1957,58.4,81.5
+<650,1526,25.3,29.1

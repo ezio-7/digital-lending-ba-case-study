@@ -1,0 +1,12 @@
+kyc_method,failure_reason,failed_attempts,pct_of_kyc_failures
+Aadhaar OTP eKYC,Aadhaar not linked to mobile,1357,18.0
+Manual Document Upload,Blurry / unreadable document,1295,17.2
+Video KYC,Agent unavailable (outside business hours),987,13.1
+Aadhaar OTP eKYC,OTP timeout,891,11.8
+Aadhaar OTP eKYC,PAN-Aadhaar name mismatch,751,10.0
+Manual Document Upload,Document mismatch,712,9.5
+Manual Document Upload,Unsupported file format,485,6.4
+DigiLocker,DigiLocker consent declined,459,6.1
+DigiLocker,PAN-Aadhaar name mismatch,316,4.2
+Video KYC,Long queue wait - customer left,160,2.1
+Video KYC,Poor video/network quality,115,1.5

@@ -1,0 +1,508 @@
+{
+  "config": "{\"version\": \"5.59\", \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "Executive Summary",
+      "displayOption": 1,
+      "ordinal": 0,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 760,
+          "height": 40,
+          "config": "{\"name\": \"305cb8f677624001a491\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 760, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Digital Lending Onboarding: Executive Summary\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "z": 0,
+          "width": 760,
+          "height": 26,
+          "config": "{\"name\": \"dae7a05dfce7408f8a79\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 44, \"z\": 0, \"width\": 760, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"LendFlow Finance (fictional) \\u00b7 30,000 applications \\u00b7 Jan-Jun 2026\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"d9ff995211754d65a4a4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.channel\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"1c4a61ca9fc44d8c8c5d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.product\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 12,
+          "z": 0,
+          "width": 140,
+          "height": 56,
+          "config": "{\"name\": \"b54d11b495b24a738622\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 12, \"z\": 0, \"width\": 140, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.Month\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"83fff133cf5c414c950e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Application Completion Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Application Completion Rate\"}, \"Name\": \"_Measures.Application Completion Rate\", \"NativeReferenceName\": \"Application Completion Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 84,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"1399ea56147c4b2298d5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 84, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.KYC Success Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"KYC Success Rate\"}, \"Name\": \"_Measures.KYC Success Rate\", \"NativeReferenceName\": \"KYC Success Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 84,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"abd844ba77a043259212\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 84, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Application Rejection Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Application Rejection Rate\"}, \"Name\": \"_Measures.Application Rejection Rate\", \"NativeReferenceName\": \"Application Rejection Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 950,
+          "y": 84,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"bdc3aefe26b245c5ba5a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 84, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Processing Hours\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Avg Processing Hours\"}, \"Name\": \"_Measures.Avg Processing Hours\", \"NativeReferenceName\": \"Avg Processing Hours\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 184,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"34fb935e143e42db82e2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 184, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Abandonment Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Abandonment Rate\"}, \"Name\": \"_Measures.Abandonment Rate\", \"NativeReferenceName\": \"Abandonment Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 184,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"c6653ebccad04496aa74\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 184, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Loan Approval Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Loan Approval Rate\"}, \"Name\": \"_Measures.Loan Approval Rate\", \"NativeReferenceName\": \"Loan Approval Rate\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 184,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"0ad5b4f30dff46e9ae84\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 184, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Disbursal Rate of Approved\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Disbursal Rate of Approved\"}, \"Name\": \"_Measures.Disbursal Rate of Approved\", \"NativeReferenceName\": \"Disbursal Rate of Approved\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 950,
+          "y": 184,
+          "z": 0,
+          "width": 300,
+          "height": 90,
+          "config": "{\"name\": \"a4e3a72cfa1f49b2bd76\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 184, \"z\": 0, \"width\": 300, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Start to Disbursal Conversion\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Start to Disbursal Conversion\"}, \"Name\": \"_Measures.Start to Disbursal Conversion\", \"NativeReferenceName\": \"Start to Disbursal Conversion\"}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 290,
+          "z": 0,
+          "width": 720,
+          "height": 420,
+          "config": "{\"name\": \"2f073f0c68ea4ffbaf2a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 290, \"z\": 0, \"width\": 720, \"height\": 420}}], \"singleVisual\": {\"visualType\": \"funnel\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_stage.stage_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Apps Reached Stage\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_stage\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stage_name\"}, \"Name\": \"dim_stage.stage_name\", \"NativeReferenceName\": \"stage_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Reached Stage\"}, \"Name\": \"_Measures.Apps Reached Stage\", \"NativeReferenceName\": \"Apps Reached Stage\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Application funnel (applications reaching each stage)'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 760,
+          "y": 290,
+          "z": 0,
+          "width": 500,
+          "height": 420,
+          "config": "{\"name\": \"ee868e6a5e5c420fae58\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 290, \"z\": 0, \"width\": 500, \"height\": 420}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.Month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Application Completion Rate\"}, {\"queryRef\": \"_Measures.Start to Disbursal Conversion\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Application Completion Rate\"}, \"Name\": \"_Measures.Application Completion Rate\", \"NativeReferenceName\": \"Application Completion Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Start to Disbursal Conversion\"}, \"Name\": \"_Measures.Start to Disbursal Conversion\", \"NativeReferenceName\": \"Start to Disbursal Conversion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly completion vs disbursal conversion'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection1",
+      "displayName": "Drop-off Analysis",
+      "displayOption": 1,
+      "ordinal": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 760,
+          "height": 40,
+          "config": "{\"name\": \"d767792f416c4342a4d1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 760, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Where and why applications are lost\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "z": 0,
+          "width": 760,
+          "height": 26,
+          "config": "{\"name\": \"163189bfc2f84a309d34\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 44, \"z\": 0, \"width\": 760, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Non-disbursed applications by stage and reason\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"2980d6d067a74b5b88c6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.channel\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"4f0bf67be0024e3690f0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.product\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 12,
+          "z": 0,
+          "width": 140,
+          "height": 56,
+          "config": "{\"name\": \"fab8bf0e5ca64ad38b15\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 12, \"z\": 0, \"width\": 140, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.Month\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 0,
+          "width": 620,
+          "height": 626,
+          "config": "{\"name\": \"7ba52421be6a4ff5901b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 0, \"width\": 620, \"height\": 626}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"applications.drop_reason\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Apps Lost\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"drop_reason\"}, \"Name\": \"applications.drop_reason\", \"NativeReferenceName\": \"drop_reason\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Lost\"}, \"Name\": \"_Measures.Apps Lost\", \"NativeReferenceName\": \"Apps Lost\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Lost\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Drop-off / rejection reasons'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 84,
+          "z": 0,
+          "width": 600,
+          "height": 300,
+          "config": "{\"name\": \"2a72b2b014a247a4baba\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 84, \"z\": 0, \"width\": 600, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"applications.drop_stage\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Apps Lost\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"drop_stage\"}, \"Name\": \"applications.drop_stage\", \"NativeReferenceName\": \"drop_stage\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Lost\"}, \"Name\": \"_Measures.Apps Lost\", \"NativeReferenceName\": \"Apps Lost\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Lost\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Applications lost by stage'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 400,
+          "z": 0,
+          "width": 600,
+          "height": 310,
+          "config": "{\"name\": \"6816f34358fd4d669bff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 400, \"z\": 0, \"width\": 600, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"applications.channel\", \"active\": true}, {\"queryRef\": \"applications.device\", \"active\": true}], \"Values\": [{\"queryRef\": \"_Measures.Apps Started\"}, {\"queryRef\": \"_Measures.Application Completion Rate\"}, {\"queryRef\": \"_Measures.Abandonment Rate\"}, {\"queryRef\": \"_Measures.Start to Disbursal Conversion\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"device\"}, \"Name\": \"applications.device\", \"NativeReferenceName\": \"device\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Started\"}, \"Name\": \"_Measures.Apps Started\", \"NativeReferenceName\": \"Apps Started\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Application Completion Rate\"}, \"Name\": \"_Measures.Application Completion Rate\", \"NativeReferenceName\": \"Application Completion Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Abandonment Rate\"}, \"Name\": \"_Measures.Abandonment Rate\", \"NativeReferenceName\": \"Abandonment Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Start to Disbursal Conversion\"}, \"Name\": \"_Measures.Start to Disbursal Conversion\", \"NativeReferenceName\": \"Start to Disbursal Conversion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Funnel by channel and device'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "KYC & Income",
+      "displayOption": 1,
+      "ordinal": 2,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 760,
+          "height": 40,
+          "config": "{\"name\": \"4199fb66cb344a0cb107\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 760, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"KYC & Income Verification\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "z": 0,
+          "width": 760,
+          "height": 26,
+          "config": "{\"name\": \"fafa1d7365574a28a75b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 44, \"z\": 0, \"width\": 760, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Method performance and failure reasons\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"8e705a9b9a43444ead03\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.channel\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"f71674ce0593401abd7e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.product\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 12,
+          "z": 0,
+          "width": 140,
+          "height": 56,
+          "config": "{\"name\": \"1a07b7aa153b4cdca8ac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 12, \"z\": 0, \"width\": 140, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.Month\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"df1098b9029242018ae0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 0, \"width\": 610, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"kyc_attempts.kyc_method\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.KYC First Attempt Pass Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"kyc_attempts\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"kyc_method\"}, \"Name\": \"kyc_attempts.kyc_method\", \"NativeReferenceName\": \"kyc_method\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"KYC First Attempt Pass Rate\"}, \"Name\": \"_Measures.KYC First Attempt Pass Rate\", \"NativeReferenceName\": \"KYC First Attempt Pass Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"KYC First Attempt Pass Rate\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'KYC first-attempt pass rate by method'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 84,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"67b1e56fda9941e9bd57\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 84, \"z\": 0, \"width\": 610, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"kyc_attempts.time_slot\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Video KYC Pass Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"kyc_attempts\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"time_slot\"}, \"Name\": \"kyc_attempts.time_slot\", \"NativeReferenceName\": \"time_slot\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Video KYC Pass Rate\"}, \"Name\": \"_Measures.Video KYC Pass Rate\", \"NativeReferenceName\": \"Video KYC Pass Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Video KYC pass rate: business hours vs off-hours'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 400,
+          "z": 0,
+          "width": 610,
+          "height": 310,
+          "config": "{\"name\": \"80e028cc46714e18a1ff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 400, \"z\": 0, \"width\": 610, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"income_verification.method\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Income Verification Success Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"income_verification\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"method\"}, \"Name\": \"income_verification.method\", \"NativeReferenceName\": \"method\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Income Verification Success Rate\"}, \"Name\": \"_Measures.Income Verification Success Rate\", \"NativeReferenceName\": \"Income Verification Success Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Income Verification Success Rate\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Income verification success by method'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 400,
+          "z": 0,
+          "width": 610,
+          "height": 310,
+          "config": "{\"name\": \"90764d47c6a64ab2bac2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 400, \"z\": 0, \"width\": 610, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"kyc_attempts.failure_reason\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.KYC Failed Attempts\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"kyc_attempts\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"failure_reason\"}, \"Name\": \"kyc_attempts.failure_reason\", \"NativeReferenceName\": \"failure_reason\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"KYC Failed Attempts\"}, \"Name\": \"_Measures.KYC Failed Attempts\", \"NativeReferenceName\": \"KYC Failed Attempts\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"KYC Failed Attempts\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'KYC failure reasons (failed attempts)'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "Underwriting & Offer",
+      "displayOption": 1,
+      "ordinal": 3,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 760,
+          "height": 40,
+          "config": "{\"name\": \"917146850aaf4dbc8756\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 760, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Underwriting & Offer\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "z": 0,
+          "width": 760,
+          "height": 26,
+          "config": "{\"name\": \"acb172fffb9446e98a57\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 44, \"z\": 0, \"width\": 760, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Decision path, waiting time and offer acceptance\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"6b8c0e6b7ffb45c6a826\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.channel\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"5f7f6e5930e640d597fc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.product\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 12,
+          "z": 0,
+          "width": 140,
+          "height": 56,
+          "config": "{\"name\": \"a6768223d8e140249317\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 12, \"z\": 0, \"width\": 140, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.Month\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"4e6a1876befa46a38786\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 0, \"width\": 610, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"credit_decisions.tat_bucket\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Underwriting Walk-away Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"credit_decisions\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"tat_bucket\"}, \"Name\": \"credit_decisions.tat_bucket\", \"NativeReferenceName\": \"tat_bucket\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Underwriting Walk-away Rate\"}, \"Name\": \"_Measures.Underwriting Walk-away Rate\", \"NativeReferenceName\": \"Underwriting Walk-away Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Walk-away rate by underwriting queue time'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 84,
+          "z": 0,
+          "width": 610,
+          "height": 300,
+          "config": "{\"name\": \"e56afdaf036b4b3a8791\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 84, \"z\": 0, \"width\": 610, \"height\": 300}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"credit_decisions.decision_path\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Avg Underwriting TAT Hours\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"credit_decisions\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"decision_path\"}, \"Name\": \"credit_decisions.decision_path\", \"NativeReferenceName\": \"decision_path\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Avg Underwriting TAT Hours\"}, \"Name\": \"_Measures.Avg Underwriting TAT Hours\", \"NativeReferenceName\": \"Avg Underwriting TAT Hours\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average underwriting TAT (hours): auto vs manual'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 400,
+          "z": 0,
+          "width": 610,
+          "height": 310,
+          "config": "{\"name\": \"767cdce9fb7441559427\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 400, \"z\": 0, \"width\": 610, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"customers.credit_score_band\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Loan Approval Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"customers\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"credit_score_band\"}, \"Name\": \"customers.credit_score_band\", \"NativeReferenceName\": \"credit_score_band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Loan Approval Rate\"}, \"Name\": \"_Measures.Loan Approval Rate\", \"NativeReferenceName\": \"Loan Approval Rate\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Loan Approval Rate\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Approval rate by bureau score band'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 650,
+          "y": 400,
+          "z": 0,
+          "width": 610,
+          "height": 310,
+          "config": "{\"name\": \"3bce568a93014856842a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 650, \"y\": 400, \"z\": 0, \"width\": 610, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"credit_decisions.offer_band\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Offer Acceptance Rate\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"credit_decisions\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"offer_band\"}, \"Name\": \"credit_decisions.offer_band\", \"NativeReferenceName\": \"offer_band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Offer Acceptance Rate\"}, \"Name\": \"_Measures.Offer Acceptance Rate\", \"NativeReferenceName\": \"Offer Acceptance Rate\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Offer acceptance vs offer-to-requested amount'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection4",
+      "displayName": "Segment Deep-dive",
+      "displayOption": 1,
+      "ordinal": 4,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 8,
+          "z": 0,
+          "width": 760,
+          "height": 40,
+          "config": "{\"name\": \"4f301c7c1c884d1e813e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 8, \"z\": 0, \"width\": 760, \"height\": 40}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Segment Deep-dive\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 44,
+          "z": 0,
+          "width": 760,
+          "height": 26,
+          "config": "{\"name\": \"5cb3351b93a04270ab30\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 44, \"z\": 0, \"width\": 760, \"height\": 26}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Completion and disbursal by customer segment\", \"textStyle\": {\"fontSize\": \"10pt\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 800,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"f288377df6ce44b992ce\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 800, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.channel\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"channel\"}, \"Name\": \"applications.channel\", \"NativeReferenceName\": \"channel\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 12,
+          "z": 0,
+          "width": 150,
+          "height": 56,
+          "config": "{\"name\": \"4fc591ee89914efca8f4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 12, \"z\": 0, \"width\": 150, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"applications.product\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1120,
+          "y": 12,
+          "z": 0,
+          "width": 140,
+          "height": 56,
+          "config": "{\"name\": \"466b41947f2e4d5ea651\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1120, \"y\": 12, \"z\": 0, \"width\": 140, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.Month\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Month\"}, \"Name\": \"dim_date.Month\", \"NativeReferenceName\": \"Month\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 0,
+          "width": 620,
+          "height": 400,
+          "config": "{\"name\": \"b4d11ee2806f4220ac59\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 0, \"width\": 620, \"height\": 400}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"customers.employment_type\", \"active\": true}, {\"queryRef\": \"customers.city_tier\", \"active\": true}], \"Values\": [{\"queryRef\": \"_Measures.Apps Started\"}, {\"queryRef\": \"_Measures.Application Completion Rate\"}, {\"queryRef\": \"_Measures.Start to Disbursal Conversion\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"customers\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"employment_type\"}, \"Name\": \"customers.employment_type\", \"NativeReferenceName\": \"employment_type\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city_tier\"}, \"Name\": \"customers.city_tier\", \"NativeReferenceName\": \"city_tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Started\"}, \"Name\": \"_Measures.Apps Started\", \"NativeReferenceName\": \"Apps Started\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Application Completion Rate\"}, \"Name\": \"_Measures.Application Completion Rate\", \"NativeReferenceName\": \"Application Completion Rate\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Start to Disbursal Conversion\"}, \"Name\": \"_Measures.Start to Disbursal Conversion\", \"NativeReferenceName\": \"Start to Disbursal Conversion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Employment type \\u00d7 city tier'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 84,
+          "z": 0,
+          "width": 600,
+          "height": 400,
+          "config": "{\"name\": \"4b126d2be7b24fc0af38\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 84, \"z\": 0, \"width\": 600, \"height\": 400}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"applications.product\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Start to Disbursal Conversion\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"applications\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"product\"}, \"Name\": \"applications.product\", \"NativeReferenceName\": \"product\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Start to Disbursal Conversion\"}, \"Name\": \"_Measures.Start to Disbursal Conversion\", \"NativeReferenceName\": \"Start to Disbursal Conversion\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Start-to-disbursal conversion by product'\"}}}}}]}, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 500,
+          "z": 0,
+          "width": 1240,
+          "height": 210,
+          "config": "{\"name\": \"22e8022c9e3d410cb850\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 500, \"z\": 0, \"width\": 1240, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"emandate_setup.mandate_type\"}, {\"queryRef\": \"_Measures.Apps Started\"}]}, \"drillFilterOtherVisuals\": true, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"emandate_setup\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"mandate_type\"}, \"Name\": \"emandate_setup.mandate_type\", \"NativeReferenceName\": \"mandate_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Apps Started\"}, \"Name\": \"_Measures.Apps Started\", \"NativeReferenceName\": \"Apps Started\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'e-Mandate setups by type'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

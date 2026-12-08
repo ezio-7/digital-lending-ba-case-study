@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Lending Onboarding: Funnel Dashboard</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --bg: #f6f7f9; --surface-1: #ffffff; --border: #e3e5e8; --grid: #eceef1;
+    --text-primary: #191919; --text-secondary: #5f6368; --text-muted: #8a8f96;
+    --series-1: #257de0; --focus: #f47230; --good: #0f7a22; --bad: #c62828;
+    --chip: #eef3fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --bg: #111214; --surface-1: #191919; --border: #2c2e31; --grid: #2a2b2e;
+      --text-primary: #efefef; --text-secondary: #a6a9ad; --text-muted: #7d8187;
+      --series-1: #338ced; --focus: #e76624; --good: #3cc153; --bad: #ef6b6b; --chip: #1f2a38;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .viz-root { background: var(--bg); color: var(--text-primary); min-height: 100vh; padding: 28px clamp(16px, 3vw, 40px) 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--text-secondary); margin: 0; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { color: var(--text-secondary); font-size: 12px; }
+  .kpi .value { font-size: 26px; font-weight: 650; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi .target { font-size: 12px; color: var(--text-muted); }
+  .kpi.star { border-color: var(--series-1); box-shadow: inset 3px 0 0 var(--series-1); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+  .card h2 { font-size: 14px; margin: 0 0 2px; }
+  .card .note { font-size: 12px; color: var(--text-secondary); margin: 0 0 12px; }
+  .c8 { grid-column: span 8; } .c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .c4 { grid-column: span 4; } .c6 { grid-column: span 6; }
+  @media (max-width: 980px) { .c8, .c7, .c5, .c4, .c6 { grid-column: span 12; } }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--text-primary); font-size: 12px; }
+  svg .muted { fill: var(--text-secondary); font-size: 11px; }
+  svg .grid line { stroke: var(--grid); }
+  .bar { fill: var(--series-1); } .bar.focus { fill: var(--focus); }
+  .hit { fill: transparent; cursor: default; }
+  .hit:hover + .bar, .row:hover .bar { opacity: .85; }
+  #tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1); padding: 6px 9px;
+    border-radius: 6px; font-size: 12px; opacity: 0; transition: opacity .08s; max-width: 260px; z-index: 10; }
+  details { margin-top: 10px; font-size: 12px; color: var(--text-secondary); }
+  details table { border-collapse: collapse; margin-top: 6px; width: 100%; }
+  details td, details th { padding: 3px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  details td.n, details th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.opp { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.opp th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  table.opp td { padding: 8px 4px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  table.opp td.n, table.opp th.n { text-align: right; }
+  table.opp tr.total td { font-weight: 650; border-bottom: 0; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .insight { font-size: 12px; background: var(--chip); border-radius: 8px; padding: 8px 10px; margin-top: 10px; color: var(--text-primary); }
+  footer { margin-top: 20px; font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <div>
+      <h1>Digital Lending Onboarding: Funnel &amp; Drop-off Dashboard</h1>
+      <p class="sub">LendFlow Finance (fictional) · 30,000 applications · Jan–Jun 2026 · Baseline vs TO-BE targets</p>
+    </div>
+    <div class="filters" role="group" aria-label="Channel filter" id="filters"></div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+  <div class="grid">
+    <div class="card c7">
+      <h2>Application funnel</h2>
+      <p class="note">Applications reaching each stage. Orange marks the biggest step loss. Labels show step conversion.</p>
+      <div id="funnel"></div>
+    </div>
+    <div class="card c5">
+      <h2>Top reasons applications are lost</h2>
+      <p class="note">Share of all non-disbursed applications</p>
+      <div id="reasons"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>KYC first-attempt pass rate</h2>
+      <p class="note">By the KYC method the customer chose first</p>
+      <div id="kyc"></div>
+      <div class="insight" id="kycInsight"></div>
+    </div>
+    <div class="card c4">
+      <h2>Income verification success</h2>
+      <p class="note">By method (share of users in brackets)</p>
+      <div id="income"></div>
+      <div class="insight">Account Aggregator succeeds 92% of the time, but PDF upload is the default. FR-06 makes AA the default.</div>
+    </div>
+    <div class="card c4">
+      <h2>Walk-aways during manual underwriting</h2>
+      <p class="note">% of manual-review cases withdrawn, by queue time</p>
+      <div id="tat"></div>
+      <div class="insight" id="pathInsight"></div>
+    </div>
+
+    <div class="card c4">
+      <h2>Offer acceptance vs amount offered</h2>
+      <p class="note">Offer as a share of the requested amount</p>
+      <div id="offer"></div>
+    </div>
+    <div class="card c4">
+      <h2>Monthly trend</h2>
+      <p class="note">Completion and start-to-disbursal conversion</p>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Completion %</span><span><i style="background:var(--focus)"></i>Disbursed %</span></div>
+      <div id="trend"></div>
+    </div>
+    <div class="card c4">
+      <h2>Opportunity sizing (6 months)</h2>
+      <p class="note">If TO-BE levers hit target; downstream rates held at today's level</p>
+      <div id="opp"></div>
+    </div>
+  </div>
+  <footer>Synthetic data generated for a business-analysis case study. Metric definitions are in the BRD (§13). Source: <code>03_data/lending.db</code>; queries in <code>04_sql_analysis/funnel_analysis.sql</code>.</footer>
+  <div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const DATA = {"stages": ["Application Started", "Mobile OTP Verified", "Profile Completed", "KYC Verified", "Income Verified", "Credit Approved", "Offer Accepted", "Agreement & e-Mandate Signed", "Loan Disbursed"], "slices": {"All channels": {"kpi": {"started": 30000, "completion": 57.0, "kyc_success": 86.2, "kyc_first": 73.9, "rejection": 24.4, "abandonment": 59.8, "approval": 72.1, "disb_of_approved": 70.8, "conversion": 25.4, "avg_hours": 41.8, "disbursed_cr": 147.2}, "funnel": [30000, 27924, 24755, 21348, 17106, 10782, 8383, 7756, 7634], "reasons": [{"label": "Withdrew during underwriting wait", "stage": "Credit Approved", "n": 2146, "pct": 9.6}, {"label": "Offer amount lower than requested", "stage": "Offer Accepted", "n": 1856, "pct": 8.3}, {"label": "Form too long / exited", "stage": "Profile Completed", "n": 1808, "pct": 8.1}, {"label": "Password-protected PDF", "stage": "Income Verified", "n": 1301, "pct": 5.8}, {"label": "OTP not received", "stage": "Mobile OTP Verified", "n": 1174, "pct": 5.2}, {"label": "Low bureau score", "stage": "Credit Approved", "n": 1158, "pct": 5.2}, {"label": "Statement < 6 months", "stage": "Income Verified", "n": 1025, "pct": 4.6}, {"label": "High FOIR / existing obligations", "stage": "Credit Approved", "n": 1003, "pct": 4.5}, {"label": "Exited at sign-up", "stage": "Mobile OTP Verified", "n": 902, "pct": 4.0}, {"label": "Thin file / no history", "stage": "Credit Approved", "n": 835, "pct": 3.7}]}, "Mobile App": {"kpi": {"started": 14329, "completion": 58.2, "kyc_success": 86.8, "kyc_first": 75.3, "rejection": 24.4, "abandonment": 58.8, "approval": 72.1, "disb_of_approved": 71.2, "conversion": 26.2, "avg_hours": 42.0, "disbursed_cr": 71.9}, "funnel": [14329, 13507, 12003, 10419, 8337, 5269, 4101, 3804, 3751], "reasons": [{"label": "Withdrew during underwriting wait", "stage": "Credit Approved", "n": 1031, "pct": 9.7}, {"label": "Offer amount lower than requested", "stage": "Offer Accepted", "n": 890, "pct": 8.4}, {"label": "Form too long / exited", "stage": "Profile Completed", "n": 848, "pct": 8.0}, {"label": "Password-protected PDF", "stage": "Income Verified", "n": 645, "pct": 6.1}, {"label": "Low bureau score", "stage": "Credit Approved", "n": 589, "pct": 5.6}, {"label": "Statement < 6 months", "stage": "Income Verified", "n": 509, "pct": 4.8}, {"label": "OTP not received", "stage": "Mobile OTP Verified", "n": 473, "pct": 4.5}, {"label": "High FOIR / existing obligations", "stage": "Credit Approved", "n": 469, "pct": 4.4}, {"label": "Thin file / no history", "stage": "Credit Approved", "n": 420, "pct": 4.0}, {"label": "Insufficient income", "stage": "Credit Approved", "n": 388, "pct": 3.7}]}, "Web": {"kpi": {"started": 8167, "completion": 52.1, "kyc_success": 86.3, "kyc_first": 73.1, "rejection": 25.0, "abandonment": 63.1, "approval": 71.4, "disb_of_approved": 70.6, "conversion": 22.9, "avg_hours": 41.9, "disbursed_cr": 36.1}, "funnel": [8167, 7350, 6175, 5327, 4252, 2656, 2066, 1908, 1874], "reasons": [{"label": "Form too long / exited", "stage": "Profile Completed", "n": 684, "pct": 10.9}, {"label": "Withdrew during underwriting wait", "stage": "Credit Approved", "n": 531, "pct": 8.4}, {"label": "Offer amount lower than requested", "stage": "Offer Accepted", "n": 468, "pct": 7.4}, {"label": "OTP not received", "stage": "Mobile OTP Verified", "n": 453, "pct": 7.2}, {"label": "Exited at sign-up", "stage": "Mobile OTP Verified", "n": 364, "pct": 5.8}, {"label": "Password-protected PDF", "stage": "Income Verified", "n": 322, "pct": 5.1}, {"label": "High FOIR / existing obligations", "stage": "Credit Approved", "n": 281, "pct": 4.5}, {"label": "Low bureau score", "stage": "Credit Approved", "n": 274, "pct": 4.4}, {"label": "Employer not found in list", "stage": "Profile Completed", "n": 271, "pct": 4.3}, {"label": "Statement < 6 months", "stage": "Income Verified", "n": 254, "pct": 4.0}]}, "Partner/DSA": {"kpi": {"started": 4472, "completion": 62.3, "kyc_success": 83.9, "kyc_first": 70.6, "rejection": 24.6, "abandonment": 55.9, "approval": 72.0, "disb_of_approved": 70.3, "conversion": 27.7, "avg_hours": 41.1, "disbursed_cr": 23.8}, "funnel": [4472, 4213, 4086, 3429, 2785, 1760, 1374, 1259, 1237], "reasons": [{"label": "Withdrew during underwriting wait", "stage": "Credit Approved", "n": 340, "pct": 10.5}, {"label": "Offer amount lower than requested", "stage": "Offer Accepted", "n": 308, "pct": 9.5}, {"label": "Low bureau score", "stage": "Credit Approved", "n": 187, "pct": 5.8}, {"label": "Password-protected PDF", "stage": "Income Verified", "n": 181, "pct": 5.6}, {"label": "Blurry / unreadable document", "stage": "KYC Verified", "n": 173, "pct": 5.3}, {"label": "Statement < 6 months", "stage": "Income Verified", "n": 169, "pct": 5.2}, {"label": "High FOIR / existing obligations", "stage": "Credit Approved", "n": 150, "pct": 4.6}, {"label": "Insufficient income", "stage": "Credit Approved", "n": 146, "pct": 4.5}, {"label": "OTP not received", "stage": "Mobile OTP Verified", "n": 145, "pct": 4.5}, {"label": "Thin file / no history", "stage": "Credit Approved", "n": 130, "pct": 4.0}]}, "Referral": {"kpi": {"started": 3032, "completion": 57.1, "kyc_success": 87.2, "kyc_first": 74.8, "rejection": 22.6, "abandonment": 61.0, "approval": 73.7, "disb_of_approved": 70.4, "conversion": 25.5, "avg_hours": 41.9, "disbursed_cr": 15.4}, "funnel": [3032, 2854, 2491, 2173, 1732, 1097, 842, 785, 772], "reasons": [{"label": "Withdrew during underwriting wait", "stage": "Credit Approved", "n": 244, "pct": 10.8}, {"label": "Form too long / exited", "stage": "Profile Completed", "n": 206, "pct": 9.1}, {"label": "Offer amount lower than requested", "stage": "Offer Accepted", "n": 190, "pct": 8.4}, {"label": "Password-protected PDF", "stage": "Income Verified", "n": 153, "pct": 6.8}, {"label": "Low bureau score", "stage": "Credit Approved", "n": 108, "pct": 4.8}, {"label": "High FOIR / existing obligations", "stage": "Credit Approved", "n": 103, "pct": 4.6}, {"label": "OTP not received", "stage": "Mobile OTP Verified", "n": 103, "pct": 4.6}, {"label": "Statement < 6 months", "stage": "Income Verified", "n": 93, "pct": 4.1}, {"label": "Employer not found in list", "stage": "Profile Completed", "n": 79, "pct": 3.5}, {"label": "Insufficient income", "stage": "Credit Approved", "n": 79, "pct": 3.5}]}}, "static": {"kyc_methods": [{"label": "DigiLocker", "n": 4791, "v": 87.1}, {"label": "Aadhaar OTP eKYC", "n": 12842, "v": 79.5}, {"label": "Manual Document Upload", "n": 4851, "v": 55.5}, {"label": "Video KYC", "n": 2271, "v": 53.8}], "video_hours": [{"label": "Business hours", "n": 1236, "v": 77.8}, {"label": "Off-hours / Sunday", "n": 1382, "v": 28.6}], "income": [{"label": "Account Aggregator", "n": 5933, "v": 92.2, "mix": 27.8}, {"label": "Net Banking Login", "n": 4304, "v": 81.4, "mix": 20.2}, {"label": "PDF Statement Upload", "n": 11111, "v": 73.2, "mix": 52.0}], "tat": [{"label": "< 24h", "n": 3078, "v": 13.4}, {"label": "24\u201348h", "n": 3017, "v": 19.7}, {"label": "48\u201372h", "n": 1575, "v": 29.3}, {"label": "72h+", "n": 1355, "v": 44.3}], "offer": [{"label": "\u2265 90% of ask", "n": 5658, "v": 90.4}, {"label": "70\u201389% of ask", "n": 2640, "v": 77.1}, {"label": "< 70% of ask", "n": 2484, "v": 49.6}], "monthly": [{"m": "2026-01", "n": 5161, "completion": 56.6, "disbursed": 24.9}, {"m": "2026-02", "n": 4564, "completion": 57.8, "disbursed": 26.3}, {"m": "2026-03", "n": 5001, "completion": 57.1, "disbursed": 25.6}, {"m": "2026-04", "n": 5192, "completion": 57.1, "disbursed": 25.6}, {"m": "2026-05", "n": 5124, "completion": 56.2, "disbursed": 24.5}, {"m": "2026-06", "n": 4958, "completion": 57.4, "disbursed": 25.9}], "path": [{"label": "Auto Decision", "n": 8081, "tat": 0.2, "walk": 1.0}, {"label": "Manual Underwriting", "n": 9025, "tat": 41.3, "walk": 22.9}], "opportunity": [{"lever": "KYC fixes", "apps_recovered": 785.0, "extra_disbursals": 281.0, "extra_inr_crore_6m": 5.4}, {"lever": "Account Aggregator default", "apps_recovered": 1491.0, "extra_disbursals": 665.0, "extra_inr_crore_6m": 12.8}, {"lever": "Underwriting SLA + nudges", "apps_recovered": 1030.0, "extra_disbursals": 729.0, "extra_inr_crore_6m": 14.1}]}};
+const NS = "http://www.w3.org/2000/svg";
+const tip = document.getElementById("tip");
+const fmtN = n => n.toLocaleString("en-IN");
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function showTip(evt, html) { tip.innerHTML = html; tip.style.opacity = 1; moveTip(evt); }
+function moveTip(evt) {
+  const x = Math.min(evt.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (evt.clientY + 14) + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+function table(rows, cols) {
+  return `<details><summary>View as table</summary><table><tr>${cols.map(c => `<th class="${c.n ? "n" : ""}">${c.h}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.f(r)}</td>`).join("")}</tr>`).join("") + `</table></details>`;
+}
+
+/* Horizontal bars: rows = [{label, v, tip, focus, valueText}] */
+function hbars(container, rows, { max, labelW = 170, rowH = 26 } = {}) {
+  container.innerHTML = "";
+  const W = container.clientWidth || 400, H = rows.length * rowH + 4;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, container);
+  const plotW = Math.max(60, W - labelW - 70);
+  max = max || Math.max(...rows.map(r => r.v));
+  rows.forEach((r, i) => {
+    const y = i * rowH, bw = Math.max(2, (r.v / max) * plotW), bh = 14, by = y + (rowH - bh) / 2;
+    const g = el("g", { class: "row" }, svg);
+    const t = el("text", { x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end" }, g);
+    t.textContent = r.label.length > 30 ? r.label.slice(0, 29) + "…" : r.label;
+    const bar = el("path", { class: "bar" + (r.focus ? " focus" : ""),
+      d: `M${labelW},${by} h${bw - 4} a4,4 0 0 1 4,4 v${bh - 8} a4,4 0 0 1 -4,4 h${-(bw - 4)} z` }, g);
+    const v = el("text", { x: labelW + bw + 6, y: y + rowH / 2 + 4, class: "muted" }, g);
+    v.textContent = r.valueText;
+    const hit = el("rect", { class: "hit", x: 0, y, width: W, height: rowH }, g);
+    hit.addEventListener("mouseenter", e => showTip(e, r.tip));
+    hit.addEventListener("mousemove", moveTip);
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+/* Vertical columns for ordered buckets */
+function columns(container, rows, { max = 50 } = {}) {
+  container.innerHTML = "";
+  const W = container.clientWidth || 360, H = 190, padB = 26, padT = 18, padL = 30;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, container);
+  const gg = el("g", { class: "grid" }, svg);
+  [0, 25, 50].forEach(t => {
+    const y = H - padB - (t / max) * (H - padB - padT);
+    el("line", { x1: padL, x2: W, y1: y, y2: y }, gg);
+    const tx = el("text", { x: padL - 6, y: y + 4, "text-anchor": "end", class: "muted" }, svg); tx.textContent = t + "%";
+  });
+  const slot = (W - padL) / rows.length, bw = Math.min(46, slot * 0.55);
+  rows.forEach((r, i) => {
+    const h = (r.v / max) * (H - padB - padT), x = padL + i * slot + (slot - bw) / 2, y = H - padB - h;
+    el("path", { class: "bar" + (r.focus ? " focus" : ""),
+      d: `M${x},${H - padB} v${-(h - 4)} a4,4 0 0 1 4,-4 h${bw - 8} a4,4 0 0 1 4,4 v${h - 4} z` }, svg);
+    const v = el("text", { x: x + bw / 2, y: y - 6, "text-anchor": "middle", class: "muted" }, svg); v.textContent = r.v + "%";
+    const l = el("text", { x: x + bw / 2, y: H - 8, "text-anchor": "middle" }, svg); l.textContent = r.label;
+    const hit = el("rect", { class: "hit", x: padL + i * slot, y: padT, width: slot, height: H - padT }, svg);
+    hit.addEventListener("mouseenter", e => showTip(e, r.tip));
+    hit.addEventListener("mousemove", moveTip);
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+/* Two-series line chart on one % axis */
+function lines(container, rows) {
+  container.innerHTML = "";
+  const W = container.clientWidth || 360, H = 180, padL = 32, padR = 12, padT = 10, padB = 24, lo = 20, hi = 60;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, container);
+  const x = i => padL + i * (W - padL - padR) / (rows.length - 1);
+  const y = v => H - padB - (v - lo) / (hi - lo) * (H - padB - padT);
+  const gg = el("g", { class: "grid" }, svg);
+  [20, 40, 60].forEach(t => {
+    el("line", { x1: padL, x2: W - padR, y1: y(t), y2: y(t) }, gg);
+    const tx = el("text", { x: padL - 6, y: y(t) + 4, "text-anchor": "end", class: "muted" }, svg); tx.textContent = t + "%";
+  });
+  rows.forEach((r, i) => { const t = el("text", { x: x(i), y: H - 6, "text-anchor": "middle", class: "muted" }, svg);
+    t.textContent = new Date(r.m + "-01").toLocaleString("en", { month: "short" }); });
+  [["completion", "var(--series-1)"], ["disbursed", "var(--focus)"]].forEach(([k, c]) => {
+    el("path", { d: rows.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(r[k])}`).join(""), fill: "none", stroke: c, "stroke-width": 2 }, svg);
+    rows.forEach((r, i) => el("circle", { cx: x(i), cy: y(r[k]), r: 4, fill: c, stroke: "var(--surface-1)", "stroke-width": 2 }, svg));
+  });
+  const cross = el("line", { y1: padT, y2: H - padB, stroke: "var(--text-muted)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hit = el("rect", { class: "hit", x: padL, y: padT, width: W - padL - padR, height: H - padT - padB }, svg);
+  hit.addEventListener("mousemove", e => {
+    const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (W / b.width);
+    const i = Math.max(0, Math.min(rows.length - 1, Math.round((px - padL) / ((W - padL - padR) / (rows.length - 1)))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+    const r = rows[i];
+    showTip(e, `<b>${r.m}</b><br>Started: ${fmtN(r.n)}<br>Completion: ${r.completion}%<br>Disbursed: ${r.disbursed}%`);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+}
+
+const KPI_DEF = [
+  ["completion", "Application completion", "%", "68%"],
+  ["kyc_success", "KYC success rate", "%", "93%"],
+  ["rejection", "Rejection rate", "%", "≤ 22%"],
+  ["avg_hours", "Avg processing time", " h", "≤ 24 h"],
+  ["abandonment", "Abandonment rate", "%", "≤ 48%"],
+  ["approval", "Approval rate", "%", "75%"],
+  ["disb_of_approved", "Disbursed of approved", "%", "80%"],
+  ["conversion", "Start → disbursal", "%", "≥ 31%", true],
+];
+
+let current = "All channels";
+function render() {
+  const s = DATA.slices[current];
+  document.getElementById("kpis").innerHTML = KPI_DEF.map(([k, label, unit, target, star]) =>
+    `<div class="kpi${star ? " star" : ""}"><div class="label">${label}</div><div class="value">${Number(s.kpi[k]).toFixed(1)}${unit}</div>` +
+    `<div class="target">Target ${target}${k === "kyc_success" ? ` · 1st try ${s.kpi.kyc_first}%` : ""}${star ? ` · ₹${s.kpi.disbursed_cr} Cr disbursed` : ""}</div></div>`).join("");
+
+  const f = s.funnel, stages = DATA.stages;
+  let worst = 1; for (let i = 2; i < f.length; i++) if (f[i] / f[i - 1] < f[worst] / f[worst - 1]) worst = i;
+  hbars(document.getElementById("funnel"), stages.map((st, i) => ({
+    label: st, v: f[i], focus: i === worst,
+    valueText: i ? `${fmtN(f[i])} · ${(100 * f[i] / f[i - 1]).toFixed(1)}%` : fmtN(f[i]),
+    tip: `<b>${st}</b><br>${fmtN(f[i])} applications (${(100 * f[i] / f[0]).toFixed(1)}% of starts)` +
+      (i ? `<br>Lost at this step: ${fmtN(f[i - 1] - f[i])}` : ""),
+  })), { labelW: 190 });
+  document.getElementById("funnel").insertAdjacentHTML("beforeend", table(stages.map((st, i) => ({ st, n: f[i], i })), [
+    { h: "Stage", f: r => r.st }, { h: "Reached", n: 1, f: r => fmtN(r.n) },
+    { h: "Step conv.", n: 1, f: r => r.i ? (100 * f[r.i] / f[r.i - 1]).toFixed(1) + "%" : "–" }]));
+
+  const rs = s.reasons;
+  hbars(document.getElementById("reasons"), rs.map((r, i) => ({
+    label: r.label, v: r.pct, focus: false, valueText: r.pct + "%",
+    tip: `<b>${r.label}</b><br>Stage: ${r.stage}<br>${fmtN(r.n)} applications · ${r.pct}% of lost`,
+  })), { labelW: 200 });
+  document.getElementById("reasons").insertAdjacentHTML("beforeend", table(rs, [
+    { h: "Reason", f: r => r.label }, { h: "Stage", f: r => r.stage }, { h: "Apps", n: 1, f: r => fmtN(r.n) }]));
+}
+
+function renderStatic() {
+  const S = DATA.static;
+  hbars(document.getElementById("kyc"), S.kyc_methods.map(r => ({
+    label: r.label, v: r.v, focus: r.v < 60, valueText: r.v + "%",
+    tip: `<b>${r.label}</b><br>${fmtN(r.n)} applications started here<br>First-attempt pass: ${r.v}%` })), { max: 100, labelW: 150 });
+  const vh = Object.fromEntries(S.video_hours.map(r => [r.label, r.v]));
+  document.getElementById("kycInsight").textContent =
+    `Video KYC passes ${vh["Business hours"]}% in business hours but only ${vh["Off-hours / Sunday"]}% off-hours, when no agents are online.`;
+
+  hbars(document.getElementById("income"), S.income.map(r => ({
+    label: `${r.label.replace(" Statement", "")} (${Math.round(r.mix)}%)`, v: r.v, focus: r.v < 75, valueText: r.v + "%",
+    tip: `<b>${r.label}</b><br>${fmtN(r.n)} applications (${r.mix}% of users)<br>Success: ${r.v}%` })), { max: 100, labelW: 150 });
+
+  columns(document.getElementById("tat"), S.tat.map(r => ({
+    label: r.label, v: r.v, focus: r.v > 25, tip: `<b>Queue time ${r.label}</b><br>${fmtN(r.n)} manual cases<br>Withdrew: ${r.v}%` })));
+  const man = S.path.find(p => p.label.startsWith("Manual"));
+  document.getElementById("pathInsight").textContent =
+    `${fmtN(man.n)} applications (53%) go to manual review, with an average wait of ${man.tat} h. FR-08 and FR-09 target fewer than 24 h.`;
+
+  hbars(document.getElementById("offer"), S.offer.map(r => ({
+    label: r.label, v: r.v, focus: r.v < 60, valueText: r.v + "% accepted",
+    tip: `<b>Offer ${r.label}</b><br>${fmtN(r.n)} approved offers<br>Accepted: ${r.v}%` })), { max: 100, labelW: 110 });
+
+  lines(document.getElementById("trend"), S.monthly);
+
+  const o = S.opportunity, tot = o.reduce((a, r) => ({ a: a.a + r.apps_recovered, d: a.d + r.extra_disbursals, c: a.c + r.extra_inr_crore_6m }), { a: 0, d: 0, c: 0 });
+  document.getElementById("opp").innerHTML = `<table class="opp"><tr><th>Lever</th><th class="n">Extra loans</th><th class="n">₹ Cr</th></tr>` +
+    o.map(r => `<tr><td>${r.lever}</td><td class="n">${fmtN(r.extra_disbursals)}</td><td class="n">${r.extra_inr_crore_6m.toFixed(1)}</td></tr>`).join("") +
+    `<tr class="total"><td>Total</td><td class="n">${fmtN(tot.d)}</td><td class="n">${tot.c.toFixed(1)}</td></tr></table>` +
+    `<div class="insight">Conversion rises from 25.4% to about 31.0% without loosening credit policy.</div>`;
+}
+
+const fwrap = document.getElementById("filters");
+Object.keys(DATA.slices).forEach(name => {
+  const b = document.createElement("button");
+  b.textContent = name; b.setAttribute("aria-pressed", name === current);
+  b.onclick = () => { current = name; [...fwrap.children].forEach(c => c.setAttribute("aria-pressed", c === b)); render(); };
+  fwrap.appendChild(b);
+});
+render(); renderStatic();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { render(); renderStatic(); }, 150); });
+</script>
+</body>
+</html>

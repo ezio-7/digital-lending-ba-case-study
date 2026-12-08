@@ -1,0 +1,8 @@
+method,failure_reason,failures,pct_of_failures
+PDF Statement Upload,Password-protected PDF,1301,30.7
+PDF Statement Upload,Statement < 6 months,1025,24.2
+PDF Statement Upload,Unreadable / scanned PDF,655,15.4
+Net Banking Login,Login / captcha failure,402,9.5
+Net Banking Login,Bank not supported,397,9.4
+Account Aggregator,Bank not on AA network,274,6.5
+Account Aggregator,Consent timeout,188,4.4
