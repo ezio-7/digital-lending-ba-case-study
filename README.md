@@ -1,6 +1,8 @@
 # Digital Lending Onboarding: Application Drop-off & Process Improvement
 
 **A business analysis case study** · Banking / FinTech / BFSI
+**[▶ Live interactive dashboard](https://ezio-7.github.io/digital-lending-ba-case-study/05_dashboard/dashboard.html)**
+
 `Requirement elicitation` · `BRD / FRD` · `AS-IS / TO-BE (BPMN-style)` · `SQL funnel analysis` · `Power BI` · `User stories & Gherkin AC` · `UAT` · `RTM`
 
 > **The problem:** a digital NBFC receives about 5,000 loan applications a month, but only **1 in 4** becomes a disbursed loan. **59.8% of applicants abandon** the journey.

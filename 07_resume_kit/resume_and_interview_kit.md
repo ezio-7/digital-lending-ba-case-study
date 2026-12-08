@@ -3,7 +3,7 @@
 ## A. Resume entry: full version (use if you have space)
 
 **Digital Lending Onboarding: Drop-off Analysis & Process Redesign** | *Independent BA Case Study* | SQL · Power BI · Excel · JIRA-style backlog
-[GitHub link] · [Live dashboard link]
+GitHub: https://github.com/ezio-7/digital-lending-ba-case-study · Live dashboard: https://ezio-7.github.io/digital-lending-ba-case-study/05_dashboard/dashboard.html
 
 - Analysed a **30,000-application** digital-lending funnel with **19 SQL queries** (CTEs, window functions). Found that **59.8%** of applicants abandon and only **25.4%** reach disbursal, and traced most of the avoidable loss to 3 process issues rather than credit risk.
 - Quantified the root causes: PDF bank-statement upload failed **27%** of the time against **8%** for Account Aggregator; walk-aways during manual underwriting rose from **13% to 44%** as wait time passed 72 h; Video KYC passed only **29%** of attempts off-hours.
