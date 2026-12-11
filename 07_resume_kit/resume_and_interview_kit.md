@@ -36,6 +36,8 @@ Always describe this as an **independent / self-initiated case study on syntheti
 
 ## G. Likely interview questions and strong answers
 
+> Full bank of about 130 questions with model answers: [`interview_question_bank.md`](interview_question_bank.md)
+
 **1. How did you decide what to fix first?**
 I sized each lever by how many applications it recovers and how many of those convert downstream, then weighed that against effort and risk. Account Aggregator as default and the underwriting SLA were high-impact and low-risk, so they went in Phase 1–2. Expanding automated decisions needs a Credit shadow run first, so it's gated.
 
